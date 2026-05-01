@@ -1,0 +1,144 @@
+Act as a senior software architect and full-stack developer.
+
+Design and generate a complete, production-ready School Management System (SMS) for a secondary or higher institution. The system should be modular, scalable, secure, and aligned with modern software engineering best practices.
+
+----------------------------------------
+1. PROJECT OVERVIEW
+----------------------------------------
+Create a web-based School Management System that automates academic and administrative processes such as student registration, staff management, attendance tracking, examinations, reporting, and communication.
+
+Target Users:
+- Admin (System Administrator)
+- School Bursar
+- Teachers/Lecturers
+- Students
+- Parents/Guardians
+
+----------------------------------------
+2. TECHNOLOGY STACK
+----------------------------------------
+Use the following:
+- Backend: PHP (Laravel) OR Django (Python)
+- Frontend: HTML5, CSS3, Bootstrap or Tailwind CSS, JavaScript
+- Database: MySQL or PostgreSQL
+- Architecture: MVC (Model-View-Controller)
+- API Support: RESTful APIs
+- Authentication: Role-Based Access Control (RBAC)
+
+----------------------------------------
+3. CORE MODULES & FEATURES
+----------------------------------------
+
+A. User Management
+- Role-based login (Admin, Teacher, Student, Parent)
+- Secure authentication (hashed passwords, session/token-based)
+- Profile management
+
+B. Student Management
+- Student registration with unique ID
+- Personal details, guardian info, medical records
+- Class/stream allocation
+- Student promotion and transfer
+
+C. Staff Management
+- Teacher/staff registration
+- Subject assignment
+- Payroll management (optional)
+
+D. Academic Management
+- Subject and curriculum setup
+- Class and timetable scheduling
+- Lesson planning
+
+E. Attendance System
+- Daily attendance (students & staff)
+- Attendance reports and analytics
+
+F. Examination & Results
+- Exam creation (CATs, Midterm, Final)
+- Marks entry and grading system
+- Automatic report card generation
+- GPA/Division calculation
+
+G. Fees Management
+- Fee structure setup
+- Payment tracking (cash, mobile money, bank)
+- Invoice and receipt generation
+- Outstanding balances report
+
+H. Communication Module
+- SMS/Email notifications (e.g., results, fees reminders)
+- Announcements dashboard
+
+I. Reports & Analytics
+- Student performance reports
+- Financial reports
+- Attendance summaries
+- Export reports (PDF, Excel)
+
+----------------------------------------
+4. DATABASE DESIGN
+----------------------------------------
+Design a normalized relational database including:
+- Users table
+- Students table
+- Staff table
+- Classes & Subjects
+- Attendance
+- Exams & Results
+- Fees & Payments
+
+Include:
+- ER Diagram (Entity Relationship Diagram)
+- Table relationships (1:M, M:N)
+
+----------------------------------------
+5. SYSTEM ARCHITECTURE
+----------------------------------------
+Provide:
+- High-level architecture diagram
+- Component diagram
+- Data flow diagram (DFD)
+- Use Case diagram
+
+----------------------------------------
+6. SECURITY REQUIREMENTS
+----------------------------------------
+- Password hashing (bcrypt)
+- Input validation & sanitization
+- Protection against SQL Injection, XSS, CSRF
+- Secure session management
+- Audit logs for system activities
+
+----------------------------------------
+7. NON-FUNCTIONAL REQUIREMENTS
+----------------------------------------
+- Scalability (support multiple schools if needed)
+- Performance optimization
+- Usability (simple UI/UX)
+- Reliability and availability
+- Backup and recovery
+
+----------------------------------------
+8. OUTPUT REQUIREMENTS
+----------------------------------------
+Generate:
+- Full system design documentation
+- Clean and well-commented source code
+- Sample database schema (SQL)
+- UI wireframes (optional)
+- API endpoints documentation
+- Deployment guide
+
+----------------------------------------
+9. LOCAL CONTEXT (IMPORTANT)
+----------------------------------------
+Adapt the system for an African/Ugandan school environment:
+- Include mobile money payment integration (MTN, Airtel)
+- Term-based academic system (Term 1, 2, 3)
+- Grading system (Division I–IV or GPA)
+- National exam support (e.g., UNEB)
+
+----------------------------------------
+
+Ensure the system is realistic, practical, and can be implemented in a real school environment.
