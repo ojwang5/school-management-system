@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use App\Traits\SchoolScoped;
 use Illuminate\Database\Eloquent\Model;
 
 class ExamResult extends Model
 {
+    use SchoolScoped;
     protected $fillable = [
         'exam_id', 'student_id', 'subject_id', 'class_level_id',
         'marks_obtained', 'grade', 'division', 'position', 'remarks', 'recorded_by',

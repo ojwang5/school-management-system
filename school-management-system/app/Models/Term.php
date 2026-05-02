@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\SchoolScoped;
 use Illuminate\Database\Eloquent\Model;
 
 class Term extends Model
 {
-    protected $fillable = ['academic_year_id', 'name', 'start_date', 'end_date', 'is_current'];
+    use SchoolScoped;
+    protected $fillable = ['school_id', 'academic_year_id', 'name', 'start_date', 'end_date', 'is_current'];
 
     protected $casts = ['is_current' => 'boolean', 'start_date' => 'date', 'end_date' => 'date'];
 

@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\SchoolScoped;
 use Illuminate\Database\Eloquent\Model;
 
 class ClassLevel extends Model
 {
-    protected $fillable = ['name', 'stream', 'section', 'capacity', 'class_teacher_id'];
+    use SchoolScoped;
+    protected $fillable = ['school_id', 'name', 'stream', 'section', 'capacity', 'class_teacher_id'];
 
     public function classTeacher()
     {

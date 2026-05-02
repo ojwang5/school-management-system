@@ -62,7 +62,7 @@
                     <i class="bi bi-mortarboard text-white" style="font-size:1.2rem;"></i>
                 </div>
                 <div>
-                    <h5>{{ \App\Models\SchoolSetting::get()?->name ?? config('app.name') }}</h5>
+                    <h5>{{ auth()->user()->school?->name ?? \App\Models\SchoolSetting::get()?->name ?? config('app.name') }}</h5>
                     <small>Management System</small>
                 </div>
             </div>

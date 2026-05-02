@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use App\Traits\SchoolScoped;
 use Illuminate\Database\Eloquent\Model;
 
 class Subject extends Model
 {
-    protected $fillable = ['name', 'code', 'description', 'is_elective'];
+    use SchoolScoped;
+    protected $fillable = ['school_id', 'name', 'code', 'description', 'is_elective'];
 
     protected $casts = ['is_elective' => 'boolean'];
 

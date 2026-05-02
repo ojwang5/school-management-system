@@ -20,6 +20,11 @@ class DashboardController extends Controller
 
     public function index()
     {
+        // Super admins go to the hub dashboard
+        if (auth()->user()->hasRole('super_admin')) {
+            return redirect()->route('super-admin.dashboard');
+        }
+
         $stats = [
             'total_students'  => Student::where('status', 'active')->count(),
             'total_staff'     => Staff::where('status', 'active')->count(),

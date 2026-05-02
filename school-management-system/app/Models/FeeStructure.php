@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\SchoolScoped;
 use Illuminate\Database\Eloquent\Model;
 
 class FeeStructure extends Model
 {
+    use SchoolScoped;
     protected $fillable = [
+        'school_id',
         'name', 'class_level_id', 'term_id',
         'tuition_fee', 'boarding_fee', 'activity_fee', 'exam_fee', 'library_fee', 'other_fees',
     ];

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\School;
 use App\Models\AcademicYear;
 use App\Models\Term;
 use App\Models\ClassLevel;
@@ -11,55 +12,124 @@ use App\Models\SchoolSetting;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Create roles
-        $roles = ['admin', 'teacher', 'bursar', 'student', 'parent'];
+        // Roles
+        $roles = ['super_admin', 'principal', 'headteacher', 'bursar', 'teacher', 'student', 'parent'];
         foreach ($roles as $role) {
-            Role::firstOrCreate(['name' => $role]);
+            Role::firstOrCreate(['name' => $role, 'guard_name' => 'web']);
         }
 
-        // Create admin user
-        $admin = User::firstOrCreate(
-            ['email' => 'admin@school.ug'],
+        // Super Admin (no school)
+        $superAdmin = User::firstOrCreate(
+            ['email' => 'hub@schoolhub.ug'],
             [
-                'name'     => 'System Administrator',
-                'password' => Hash::make('admin123'),
-                'phone'    => '+256700000001',
-                'status'   => 'active',
+                'name'      => 'Hub Administrator',
+                'password'  => Hash::make('hub@admin123'),
+                'phone'     => '+256700000000',
+                'school_id' => null,
+                'status'    => 'active',
             ]
         );
-        $admin->assignRole('admin');
+        $superAdmin->assignRole('super_admin');
 
-        // Create teacher user
-        $teacher = User::firstOrCreate(
-            ['email' => 'teacher@school.ug'],
+        // ─── School 1: Kampala Senior Secondary ───────────────────────────
+        $school1 = School::firstOrCreate(
+            ['email' => 'info@kampalaschool.ug'],
             [
-                'name'     => 'John Mukasa',
-                'password' => Hash::make('teacher123'),
-                'phone'    => '+256700000002',
-                'status'   => 'active',
+                'name'              => 'Kampala Senior Secondary School',
+                'motto'             => 'Knowledge, Excellence, Service',
+                'address'           => 'Plot 15, Kampala Road, Kampala, Uganda',
+                'phone'             => '+256414123456',
+                'website'           => 'https://kampalaschool.ug',
+                'currency'          => 'UGX',
+                'subscription_plan' => 'premium',
+                'status'            => 'active',
             ]
         );
-        $teacher->assignRole('teacher');
 
-        // Create bursar user
-        $bursar = User::firstOrCreate(
-            ['email' => 'bursar@school.ug'],
+        $principal1 = User::firstOrCreate(
+            ['email' => 'principal@kampalaschool.ug'],
             [
-                'name'     => 'Sarah Nankya',
-                'password' => Hash::make('bursar123'),
-                'phone'    => '+256700000003',
-                'status'   => 'active',
+                'name'      => 'Dr. James Okello',
+                'password'  => Hash::make('principal123'),
+                'phone'     => '+256700000001',
+                'school_id' => $school1->id,
+                'status'    => 'active',
             ]
         );
-        $bursar->assignRole('bursar');
+        $principal1->assignRole('principal');
 
-        // School settings
+        $bursar1 = User::firstOrCreate(
+            ['email' => 'bursar@kampalaschool.ug'],
+            [
+                'name'      => 'Sarah Nankya',
+                'password'  => Hash::make('bursar123'),
+                'phone'     => '+256700000002',
+                'school_id' => $school1->id,
+                'status'    => 'active',
+            ]
+        );
+        $bursar1->assignRole('bursar');
+
+        $teacher1 = User::firstOrCreate(
+            ['email' => 'teacher@kampalaschool.ug'],
+            [
+                'name'      => 'John Mukasa',
+                'password'  => Hash::make('teacher123'),
+                'phone'     => '+256700000003',
+                'school_id' => $school1->id,
+                'status'    => 'active',
+            ]
+        );
+        $teacher1->assignRole('teacher');
+
+        $this->seedSchoolData($school1);
+
+        // ─── School 2: Entebbe High School ────────────────────────────────
+        $school2 = School::firstOrCreate(
+            ['email' => 'info@entebbehs.ug'],
+            [
+                'name'              => 'Entebbe High School',
+                'motto'             => 'Striving for the Best',
+                'address'           => 'Kigungu Road, Entebbe, Uganda',
+                'phone'             => '+256414654321',
+                'currency'          => 'UGX',
+                'subscription_plan' => 'standard',
+                'status'            => 'active',
+            ]
+        );
+
+        $headteacher2 = User::firstOrCreate(
+            ['email' => 'headteacher@entebbehs.ug'],
+            [
+                'name'      => 'Mrs. Grace Atim',
+                'password'  => Hash::make('headteacher123'),
+                'phone'     => '+256700000004',
+                'school_id' => $school2->id,
+                'status'    => 'active',
+            ]
+        );
+        $headteacher2->assignRole('headteacher');
+
+        $bursar2 = User::firstOrCreate(
+            ['email' => 'bursar@entebbehs.ug'],
+            [
+                'name'      => 'Peter Ssali',
+                'password'  => Hash::make('bursar456'),
+                'phone'     => '+256700000005',
+                'school_id' => $school2->id,
+                'status'    => 'active',
+            ]
+        );
+        $bursar2->assignRole('bursar');
+
+        $this->seedSchoolData($school2);
+
+        // Legacy school settings (for backward compat)
         SchoolSetting::firstOrCreate(
             ['id' => 1],
             [
@@ -68,15 +138,32 @@ class DatabaseSeeder extends Seeder
                 'address'  => 'Plot 15, Kampala Road, Kampala, Uganda',
                 'phone'    => '+256414123456',
                 'email'    => 'info@kampalaschool.ug',
-                'website'  => 'https://kampalaschool.ug',
                 'currency' => 'UGX',
             ]
         );
 
+        $this->command->info('✓ Hub seeded successfully!');
+        $this->command->info('');
+        $this->command->info('─── Super Admin ───────────────────────────────');
+        $this->command->info('Hub Admin:      hub@schoolhub.ug        / hub@admin123');
+        $this->command->info('');
+        $this->command->info('─── Kampala Senior Secondary School ───────────');
+        $this->command->info('Principal:      principal@kampalaschool.ug / principal123');
+        $this->command->info('Bursar:         bursar@kampalaschool.ug    / bursar123');
+        $this->command->info('Teacher:        teacher@kampalaschool.ug   / teacher123');
+        $this->command->info('');
+        $this->command->info('─── Entebbe High School ───────────────────────');
+        $this->command->info('Head Teacher:   headteacher@entebbehs.ug   / headteacher123');
+        $this->command->info('Bursar:         bursar@entebbehs.ug        / bursar456');
+    }
+
+    private function seedSchoolData(School $school): void
+    {
         // Academic year
         $year = AcademicYear::firstOrCreate(
-            ['name' => '2024-2025'],
+            ['name' => '2024-2025', 'school_id' => $school->id],
             [
+                'school_id'  => $school->id,
                 'start_date' => '2024-01-01',
                 'end_date'   => '2024-12-31',
                 'is_current' => true,
@@ -84,60 +171,47 @@ class DatabaseSeeder extends Seeder
         );
 
         // Terms
-        $termData = [
-            ['name' => 'Term 1', 'start_date' => '2024-01-08', 'end_date' => '2024-04-05', 'is_current' => false],
-            ['name' => 'Term 2', 'start_date' => '2024-05-06', 'end_date' => '2024-08-02', 'is_current' => false],
-            ['name' => 'Term 3', 'start_date' => '2024-09-02', 'end_date' => '2024-12-06', 'is_current' => true],
-        ];
-
-        foreach ($termData as $td) {
+        foreach ([
+            ['name'=>'Term 1','start_date'=>'2024-01-08','end_date'=>'2024-04-05','is_current'=>false],
+            ['name'=>'Term 2','start_date'=>'2024-05-06','end_date'=>'2024-08-02','is_current'=>false],
+            ['name'=>'Term 3','start_date'=>'2024-09-02','end_date'=>'2024-12-06','is_current'=>true],
+        ] as $td) {
             Term::firstOrCreate(
-                ['name' => $td['name'], 'academic_year_id' => $year->id],
-                array_merge($td, ['academic_year_id' => $year->id])
+                ['name'=>$td['name'],'academic_year_id'=>$year->id,'school_id'=>$school->id],
+                array_merge($td, ['academic_year_id'=>$year->id,'school_id'=>$school->id])
             );
         }
 
         // Classes
-        $classes = [
-            ['name' => 'Senior 1', 'stream' => 'A', 'capacity' => 40],
-            ['name' => 'Senior 1', 'stream' => 'B', 'capacity' => 40],
-            ['name' => 'Senior 2', 'stream' => 'A', 'capacity' => 40],
-            ['name' => 'Senior 3', 'stream' => 'A', 'capacity' => 40],
-            ['name' => 'Senior 4', 'stream' => 'A', 'capacity' => 35],
-            ['name' => 'Senior 5', 'stream' => 'Arts', 'capacity' => 35],
-            ['name' => 'Senior 6', 'stream' => 'Arts', 'capacity' => 30],
-        ];
-
-        foreach ($classes as $cls) {
+        foreach ([
+            ['name'=>'Senior 1','stream'=>'A'],['name'=>'Senior 1','stream'=>'B'],
+            ['name'=>'Senior 2','stream'=>'A'],['name'=>'Senior 3','stream'=>'A'],
+            ['name'=>'Senior 4','stream'=>'A'],['name'=>'Senior 5','stream'=>'Arts'],
+            ['name'=>'Senior 6','stream'=>'Arts'],
+        ] as $cls) {
             ClassLevel::firstOrCreate(
-                ['name' => $cls['name'], 'stream' => $cls['stream']],
-                $cls
+                ['name'=>$cls['name'],'stream'=>$cls['stream'],'school_id'=>$school->id],
+                array_merge($cls, ['school_id'=>$school->id,'capacity'=>40])
             );
         }
 
         // Subjects
-        $subjects = [
-            ['name' => 'Mathematics', 'code' => 'MATH101', 'is_elective' => false],
-            ['name' => 'English Language', 'code' => 'ENG101', 'is_elective' => false],
-            ['name' => 'Physics', 'code' => 'PHY101', 'is_elective' => false],
-            ['name' => 'Chemistry', 'code' => 'CHEM101', 'is_elective' => false],
-            ['name' => 'Biology', 'code' => 'BIO101', 'is_elective' => false],
-            ['name' => 'History', 'code' => 'HIST101', 'is_elective' => true],
-            ['name' => 'Geography', 'code' => 'GEO101', 'is_elective' => true],
-            ['name' => 'Agriculture', 'code' => 'AGRI101', 'is_elective' => true],
-            ['name' => 'Fine Art', 'code' => 'ART101', 'is_elective' => true],
-            ['name' => 'Computer Studies', 'code' => 'COMP101', 'is_elective' => true],
-            ['name' => 'Religious Education', 'code' => 'RE101', 'is_elective' => false],
-            ['name' => 'Kiswahili', 'code' => 'KIS101', 'is_elective' => true],
-        ];
-
-        foreach ($subjects as $sub) {
-            Subject::firstOrCreate(['code' => $sub['code']], $sub);
+        foreach ([
+            ['name'=>'Mathematics','code'=>'MATH'],
+            ['name'=>'English Language','code'=>'ENG'],
+            ['name'=>'Physics','code'=>'PHY'],
+            ['name'=>'Chemistry','code'=>'CHEM'],
+            ['name'=>'Biology','code'=>'BIO'],
+            ['name'=>'History','code'=>'HIST'],
+            ['name'=>'Geography','code'=>'GEO'],
+            ['name'=>'Computer Studies','code'=>'COMP'],
+            ['name'=>'Religious Education','code'=>'RE'],
+            ['name'=>'Agriculture','code'=>'AGRI'],
+        ] as $sub) {
+            Subject::firstOrCreate(
+                ['code'=>$sub['code'].'-'.$school->id,'school_id'=>$school->id],
+                array_merge($sub, ['code'=>$sub['code'].'-'.$school->id,'school_id'=>$school->id,'is_elective'=>false])
+            );
         }
-
-        $this->command->info('Database seeded successfully!');
-        $this->command->info('Admin login: admin@school.ug / admin123');
-        $this->command->info('Teacher login: teacher@school.ug / teacher123');
-        $this->command->info('Bursar login: bursar@school.ug / bursar123');
     }
 }

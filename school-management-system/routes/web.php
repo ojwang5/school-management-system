@@ -3,6 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
+use App\Http\Controllers\SuperAdmin\SchoolController as SuperAdminSchoolController;
+use App\Http\Controllers\SuperAdmin\UserController as SuperAdminUserController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\AttendanceController;
@@ -21,8 +24,26 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserController;
 
 Route::get('/', function () {
-    if (auth()->check()) return redirect()->route('dashboard');
+    if (auth()->check()) {
+        if (auth()->user()->hasRole('super_admin')) {
+            return redirect()->route('super-admin.dashboard');
+        }
+        return redirect()->route('dashboard');
+    }
     return redirect()->route('login');
+});
+
+// ── Super Admin Hub ──────────────────────────────────────────────────────────
+Route::middleware(['auth'])->prefix('hub')->name('super-admin.')->group(function () {
+    Route::get('/dashboard', [SuperAdminDashboardController::class, 'index'])->name('dashboard');
+
+    Route::resource('schools', SuperAdminSchoolController::class);
+    Route::patch('schools/{school}/toggle-status', [SuperAdminSchoolController::class, 'toggleStatus'])->name('schools.toggle-status');
+    Route::get('schools/{school}/add-user', [SuperAdminSchoolController::class, 'createUser'])->name('schools.create-user');
+    Route::post('schools/{school}/add-user', [SuperAdminSchoolController::class, 'storeUser'])->name('schools.store-user');
+    Route::post('schools/{school}/impersonate', [SuperAdminSchoolController::class, 'impersonate'])->name('schools.impersonate');
+
+    Route::get('users', [SuperAdminUserController::class, 'index'])->name('users.index');
 });
 
 Route::middleware(['auth'])->group(function () {
