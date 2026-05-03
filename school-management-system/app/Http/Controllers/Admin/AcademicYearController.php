@@ -30,7 +30,7 @@ class AcademicYearController extends Controller
         ]);
 
         if ($request->boolean('is_current')) {
-            AcademicYear::query()->update(['is_current' => false]);
+            AcademicYear::withoutGlobalScopes()->where('school_id', auth()->user()->school_id)->update(['is_current' => false]);
         }
 
         AcademicYear::create($request->all());
@@ -53,6 +53,7 @@ class AcademicYearController extends Controller
         if ($request->boolean('is_current')) {
             AcademicYear::where('id', '!=', $academicYear->id)->update(['is_current' => false]);
         }
+
         $academicYear->update($request->all());
         return redirect()->route('admin.academic-years.index')->with('success', 'Academic year updated.');
     }

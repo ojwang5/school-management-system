@@ -17,7 +17,7 @@ class StudentController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
-        $this->middleware('role:admin|bursar')->except(['index', 'show']);
+        $this->middleware('role:principal|headteacher|bursar')->except(['index', 'show']);
     }
 
     public function index(Request $request)

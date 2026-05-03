@@ -11,14 +11,17 @@ use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
-    public function __construct() { $this->middleware('auth'); $this->middleware('role:admin'); }
+    public function __construct() { $this->middleware('auth'); $this->middleware('role:principal|headteacher'); }
 
     public function index(Request $request)
     {
-        $query = User::with('roles');
+        $schoolId = auth()->user()->school_id;
+        $query = User::with('roles')->where('school_id', $schoolId);
         if ($request->search) {
-            $query->where('name', 'like', '%' . $request->search . '%')
+            $query->where(function ($q) use ($request) {
+                $q->where('name', 'like', '%' . $request->search . '%')
                   ->orWhere('email', 'like', '%' . $request->search . '%');
+            });
         }
         $users = $query->paginate(20)->withQueryString();
         return view('admin.users.index', compact('users'));
@@ -40,10 +43,11 @@ class UserController extends Controller
         ]);
 
         $user = User::create([
-            'name'     => $request->name,
-            'email'    => $request->email,
-            'password' => Hash::make($request->password),
-            'phone'    => $request->phone,
+            'name'      => $request->name,
+            'email'     => $request->email,
+            'password'  => Hash::make($request->password),
+            'phone'     => $request->phone,
+            'school_id' => auth()->user()->school_id,
         ]);
 
         $user->assignRole($request->role);

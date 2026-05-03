@@ -33,7 +33,7 @@ class TermController extends Controller
         ]);
 
         if ($request->boolean('is_current')) {
-            Term::query()->update(['is_current' => false]);
+            Term::withoutGlobalScopes()->where('school_id', auth()->user()->school_id)->update(['is_current' => false]);
         }
 
         Term::create($request->all());

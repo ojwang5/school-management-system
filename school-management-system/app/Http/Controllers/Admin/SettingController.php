@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class SettingController extends Controller
 {
-    public function __construct() { $this->middleware('auth'); $this->middleware('role:admin'); }
+    public function __construct() { $this->middleware('auth'); $this->middleware('role:principal|headteacher|super_admin'); }
 
     public function index()
     {
@@ -25,7 +25,11 @@ class SettingController extends Controller
             'email'   => 'required|email',
         ]);
 
-        SchoolSetting::updateOrCreate(['id' => 1], $request->except(['_token', '_method', 'logo']));
+        $schoolId = auth()->user()->school_id;
+        SchoolSetting::updateOrCreate(
+            ['school_id' => $schoolId],
+            $request->except(['_token', '_method', 'logo'])
+        );
 
         return redirect()->route('admin.settings.index')->with('success', 'Settings saved.');
     }

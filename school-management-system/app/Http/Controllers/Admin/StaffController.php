@@ -16,7 +16,7 @@ class StaffController extends Controller
     public function __construct()
     {
         $this->middleware('auth');
-        $this->middleware('role:admin')->except(['index', 'show']);
+        $this->middleware('role:principal|headteacher')->except(['index', 'show']);
     }
 
     public function index(Request $request)
@@ -59,11 +59,12 @@ class StaffController extends Controller
         ]);
 
         $user = User::create([
-            'name'     => $request->first_name . ' ' . $request->last_name,
-            'email'    => $request->email,
-            'password' => Hash::make('password123'),
-            'phone'    => $request->phone,
-            'status'   => 'active',
+            'name'      => $request->first_name . ' ' . $request->last_name,
+            'email'     => $request->email,
+            'password'  => Hash::make('password123'),
+            'phone'     => $request->phone,
+            'school_id' => auth()->user()->school_id,
+            'status'    => 'active',
         ]);
 
         $user->assignRole($request->role);

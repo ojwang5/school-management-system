@@ -9,6 +9,7 @@ class ExamResult extends Model
 {
     use SchoolScoped;
     protected $fillable = [
+        'school_id',
         'exam_id', 'student_id', 'subject_id', 'class_level_id',
         'marks_obtained', 'grade', 'division', 'position', 'remarks', 'recorded_by',
     ];

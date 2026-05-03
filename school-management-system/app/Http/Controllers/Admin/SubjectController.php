@@ -23,10 +23,11 @@ class SubjectController extends Controller
 
     public function store(Request $request)
     {
+        $schoolId = auth()->user()->school_id;
         $request->validate([
-            'name'       => 'required|string|max:100',
-            'code'       => 'required|string|max:20|unique:subjects',
-            'is_elective'=> 'boolean',
+            'name'        => 'required|string|max:100',
+            'code'        => "required|string|max:20|unique:subjects,code,NULL,id,school_id,{$schoolId}",
+            'is_elective' => 'boolean',
         ]);
 
         Subject::create($request->all());
@@ -46,7 +47,11 @@ class SubjectController extends Controller
 
     public function update(Request $request, Subject $subject)
     {
-        $request->validate(['name' => 'required|string|max:100', 'code' => 'required|string|max:20|unique:subjects,code,' . $subject->id]);
+        $schoolId = auth()->user()->school_id;
+        $request->validate([
+            'name' => 'required|string|max:100',
+            'code' => "required|string|max:20|unique:subjects,code,{$subject->id},id,school_id,{$schoolId}",
+        ]);
         $subject->update($request->all());
         return redirect()->route('admin.subjects.index')->with('success', 'Subject updated.');
     }

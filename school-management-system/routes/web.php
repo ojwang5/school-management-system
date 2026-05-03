@@ -60,9 +60,9 @@ Route::middleware(['auth'])->group(function () {
     Route::prefix('admin/attendance')->name('admin.attendance.')->group(function () {
         Route::get('/', [AttendanceController::class, 'index'])->name('index');
         Route::get('/students/mark', [AttendanceController::class, 'markStudents'])->name('mark-students');
-        Route::post('/students/store', [AttendanceController::class, 'storeStudentAttendance'])->name('store-students');
+        Route::post('/students/store', [AttendanceController::class, 'storeStudents'])->name('store-students');
         Route::get('/staff/mark', [AttendanceController::class, 'markStaff'])->name('mark-staff');
-        Route::post('/staff/store', [AttendanceController::class, 'storeStaffAttendance'])->name('store-staff');
+        Route::post('/staff/store', [AttendanceController::class, 'storeStaff'])->name('store-staff');
         Route::get('/report', [AttendanceController::class, 'report'])->name('report');
     });
 

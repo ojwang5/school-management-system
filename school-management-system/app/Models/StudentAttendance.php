@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Traits\SchoolScoped;
 use Illuminate\Database\Eloquent\Model;
 
 class StudentAttendance extends Model
 {
+    use SchoolScoped;
     protected $fillable = [
+        'school_id',
         'student_id', 'class_level_id', 'term_id', 'date', 'status', 'remarks', 'recorded_by',
     ];
 

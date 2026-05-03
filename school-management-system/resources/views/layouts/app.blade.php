@@ -135,14 +135,14 @@
             <a href="{{ route('admin.terms.index') }}" class="nav-link {{ request()->routeIs('admin.terms.*') ? 'active' : '' }}">
                 <i class="bi bi-calendar-range"></i> Terms
             </a>
-            @role('admin')
+            @hasanyrole('principal|headteacher|super_admin')
             <a href="{{ route('admin.users.index') }}" class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
                 <i class="bi bi-person-gear"></i> Users
             </a>
             <a href="{{ route('admin.settings.index') }}" class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
                 <i class="bi bi-gear"></i> Settings
             </a>
-            @endrole
+            @endhasanyrole
         </div>
     </nav>
 

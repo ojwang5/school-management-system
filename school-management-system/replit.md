@@ -92,6 +92,38 @@ database/
 | headteacher@entebbehs.ug | headteacher123 | headteacher |
 | bursar@entebbehs.ug | bursar456 | bursar |
 
+## Bugs Fixed (May 2026 Audit)
+
+1. **Role middleware** — Controllers used `role:admin` (non-existent role). Fixed to use correct roles:
+   - `StudentController`: `role:principal|headteacher|bursar`
+   - `StaffController`: `role:principal|headteacher`
+   - `UserController` (admin): `role:principal|headteacher`
+   - `SettingController`: `role:principal|headteacher|super_admin`
+
+2. **school_id on new users** — `StaffController::store()` and `UserController::store()` now set `school_id` from `auth()->user()->school_id` when creating user accounts.
+
+3. **AcademicYear/Term is_current isolation** — `store()` now uses `withoutGlobalScopes()->where('school_id', ...)` before resetting `is_current` so it only resets within the current school.
+
+4. **Sidebar nav gate** — Changed `@role('admin')` to `@hasanyrole('principal|headteacher|super_admin')` so Users and Settings links are visible to school admins.
+
+5. **Missing views created**:
+   - `admin/fee-structures/show.blade.php`
+   - `admin/subjects/show.blade.php`
+   - `admin/terms/show.blade.php`
+   - `admin/reports/financial-pdf.blade.php`
+
+6. **Attendance route name mismatch** — Routes called `storeStudentAttendance`/`storeStaffAttendance` but controller methods are `storeStudents`/`storeStaff`. Fixed in `routes/web.php`.
+
+7. **ExamResult school_id** — Added `school_id` to `$fillable` so `SchoolScoped` auto-assignment works.
+
+8. **StudentAttendance / StaffAttendance** — Added `SchoolScoped` trait and `school_id` to `$fillable` on both models.
+
+9. **SchoolSetting scoping** — Added `school_id` column (migration `2026_05_03_000001`), added `SchoolScoped` trait to model, and fixed `SettingController::update()` to `updateOrCreate` by `school_id`.
+
+10. **Subject code unique validation** — Changed `unique:subjects` to scope uniqueness per-school using `school_id` extra column constraint.
+
+11. **Admin UserController::index** — Now filters users by `school_id` so principals only see their own school's users.
+
 ## Development
 
 ```bash
@@ -106,3 +138,4 @@ php artisan serve --host=0.0.0.0 --port=5000
 - Bootstrap 5 CDN
 - Bootstrap Icons CDN
 - SQLite (database/database.sqlite)
+- DomPDF (barryvdh/laravel-dompdf) for PDF exports
